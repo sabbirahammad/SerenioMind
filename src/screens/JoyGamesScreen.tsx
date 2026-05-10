@@ -61,13 +61,14 @@ const joyGames: JoyGame[] = [
   },
 ];
 
-function GameCard({ game }: { game: JoyGame }) {
+function GameCard({ game, onPress }: { game: JoyGame; onPress: () => void }) {
   const [pressed, setPressed] = useState(false);
 
   return (
     <Pressable
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
+      onPress={onPress}
       style={[styles.card, pressed && styles.cardPressed]}
     >
       <View style={styles.cardHead}>
@@ -100,13 +101,20 @@ function GameCard({ game }: { game: JoyGame }) {
   );
 }
 
-export function JoyGamesScreen() {
+export function JoyGamesScreen({ navigation }: any) {
   const [active, setActive] = useState<Category>("All");
 
   const filtered = useMemo(() => {
     if (active === "All") return joyGames;
     return joyGames.filter((game) => game.category === active);
   }, [active]);
+
+  const idToRoute: Record<string, string> = {
+    "bubble-pop": "BubblePopGame",
+    "color-match": "ColorMatchGame",
+    "breath-catch": "BreathCatchGame",
+    "gratitude-jar": "GratitudeJarGame",
+  };
 
   return (
     <View style={styles.root}>
@@ -181,7 +189,11 @@ export function JoyGamesScreen() {
 
         <View style={styles.cards}>
           {filtered.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard 
+              key={game.id} 
+              game={game} 
+              onPress={() => navigation.navigate(idToRoute[game.id])} 
+            />
           ))}
         </View>
 

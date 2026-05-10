@@ -158,10 +158,10 @@ function Tabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Chat" options={{ tabBarStyle: { display: 'none' } }}>{() => <ProtectedScreen><ChatScreen /></ProtectedScreen>}</Tab.Screen>
-      <Tab.Screen name="Plan">{() => <ProtectedScreen><PlanScreen /></ProtectedScreen>}</Tab.Screen>
-      <Tab.Screen name="Sleep">{() => <ProtectedScreen><SleepScreen /></ProtectedScreen>}</Tab.Screen>
-      <Tab.Screen name="Profile">{() => <ProtectedScreen><ProfileScreen /></ProtectedScreen>}</Tab.Screen>
+      <Tab.Screen name="Chat" options={{ tabBarStyle: { display: 'none' } }}>{(props) => <ProtectedScreen><ChatScreen {...props} /></ProtectedScreen>}</Tab.Screen>
+      <Tab.Screen name="Plan">{(props) => <ProtectedScreen><PlanScreen {...props} /></ProtectedScreen>}</Tab.Screen>
+      <Tab.Screen name="Sleep">{(props) => <ProtectedScreen><SleepScreen {...props} /></ProtectedScreen>}</Tab.Screen>
+      <Tab.Screen name="Profile">{(props) => <ProtectedScreen><ProfileScreen {...props} /></ProtectedScreen>}</Tab.Screen>
     </Tab.Navigator>
   );
 }
@@ -185,29 +185,29 @@ function RootNavigator() {
     >
       <Stack.Screen name="MainTabs" component={Tabs} options={{ headerShown: false }} />
       <Stack.Screen name="FocusTimer" options={{ title: "Focus Timer" }}>
-        {() => <ProtectedScreen><FocusTimerScreen /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><FocusTimerScreen {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="Meditate" options={{ title: "Meditate" }}>
-        {() => <ProtectedScreen><MeditateScreen /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><MeditateScreen {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="Community" options={{ title: "Community" }}>
-        {() => <ProtectedScreen><CommunityScreen /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><CommunityScreen {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="PanicRelief" component={PanicReliefScreen} options={{ headerShown: false }} />
       <Stack.Screen name="JoyGames" options={{ title: "Joy Games" }}>
-        {() => <ProtectedScreen><JoyGamesScreen /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><JoyGamesScreen {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="BubblePopGame" options={{ title: "Bubble Pop" }}>
-        {() => <ProtectedScreen><BubblePopGame /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><BubblePopGame {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="ColorMatchGame" options={{ title: "Color Match" }}>
-        {() => <ProtectedScreen><ColorMatchGame /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><ColorMatchGame {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="BreathCatchGame" options={{ title: "Breath Catch" }}>
-        {() => <ProtectedScreen><BreathCatchGame /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><BreathCatchGame {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="GratitudeJarGame" options={{ title: "Gratitude Jar" }}>
-        {() => <ProtectedScreen><GratitudeJarGame /></ProtectedScreen>}
+        {(props) => <ProtectedScreen><GratitudeJarGame {...props} /></ProtectedScreen>}
       </Stack.Screen>
       <Stack.Screen name="Auth" component={WelcomeScreen} options={{ title: "Sign in" }} />
     </Stack.Navigator>
