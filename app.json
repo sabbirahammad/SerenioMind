@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "SerenioMind",
+    "slug": "sereniomind-mobile",
+    "scheme": "sereniomind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/sereniomind-logo.png",
+    "splash": {
+      "image": "./assets/sereniomind-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F9F9FF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "SerenioMind uses your microphone so you can record voice messages in chat."
+      }
+    },
+    "android": {
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/sereniomind-logo.png",
+        "backgroundColor": "#F9F9FF"
+      },
+      "package": "com.sabbir321.sereniomindmobile",
+      "permissions": [
+        "INTERNET",
+        "VIBRATE",
+        "RECORD_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "apiBaseUrl": "https://mentalhealth-production-fb51.up.railway.app",
+      "authCallbackPath": "auth-callback",
+      "eas": {
+        "projectId": "d90560cd-4fcc-40f0-8ffe-9d209d752c96"
+      }
+    },
+    "plugins": [
+      "expo-audio"
+    ]
+  }
+}
